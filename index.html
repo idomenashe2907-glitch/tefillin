@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="פסוק יומי מהתנ״ך ומה אומרים בהנחת תפילין">
+<meta name="theme-color" content="#14213d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="תזכורת תפילין">
+<meta property="og:description" content="פסוק יומי מהתנ״ך ומה אומרים בהנחת תפילין">
+<meta property="og:image" content="https://idomenashe2907-glitch.github.io/tefillin/icon-512.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="תפילין">
+<style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<title>תזכורת תפילין</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  /* Layout: one narrow column, phone-first: verse of the day, the big "what to say" button, then the steps and the phone-reminder setup. */
+  :root {
+    --bg: #f3efe6;
+    --surface: #fffdf8;
+    --ink: #1b2236;
+    --muted: #625d52;
+    --line: #e2d8c4;
+    --navy: #14213d;
+    --on-navy: #fffdf8;
+    --gold: #a97b1f;
+    --gold-soft: #f1e3c2;
+    --on-gold: #14213d;
+    --serif: 'Frank Ruhl Libre', 'David', 'Times New Roman', serif;
+    --sans: 'Heebo', 'Arial Hebrew', Arial, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1424; --surface: #172038; --ink: #f0e9d8; --muted: #a8a08c; --line: #2a3655;
+      --navy: #d9ab4a; --on-navy: #14213d; --gold: #d9ab4a; --gold-soft: #2b3048; --on-gold: #14213d;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1424; --surface: #172038; --ink: #f0e9d8; --muted: #a8a08c; --line: #2a3655;
+    --navy: #d9ab4a; --on-navy: #14213d; --gold: #d9ab4a; --gold-soft: #2b3048; --on-gold: #14213d;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55;
+    padding-block: 20px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 520px; margin: 0 auto; display: grid; gap: 16px; direction: rtl; text-align: right; }
+  header { display: flex; align-items: center; gap: 12px; }
+  .mark {
+    width: 52px; height: 52px; border-radius: 14px; flex: none; display: grid; place-items: center;
+    background: #14213d; color: #d9ab4a; font-family: var(--serif); font-size: 30px; font-weight: 700;
+    box-shadow: inset 0 0 0 2px rgb(217 171 74 / .35);
+  }
+  h1 { font-family: var(--serif); font-size: 28px; line-height: 1.15; margin: 0; text-wrap: balance; }
+  .date { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+
+  .verse { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 16px; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--gold); margin: 0 0 6px; }
+  .verse-text { font-family: var(--serif); font-size: 27px; line-height: 1.45; margin: 0; text-wrap: balance; }
+  .verse-src { color: var(--muted); font-size: 15px; margin: 6px 0 0; }
+
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .say-btn {
+    width: 100%; border: 0; border-radius: 16px; padding: 18px 16px;
+    background: var(--navy); color: var(--on-navy); font-size: 20px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .say-btn .chev { transition: transform .2s; font-size: 16px; }
+  .say-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+  #guide { display: grid; gap: 12px; }
+  .nusach { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+  .nusach button { border: 0; background: transparent; color: var(--ink); padding: 9px 6px; border-radius: 9px; font-size: 15px; }
+  .nusach button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); font-weight: 700; }
+
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+  ol.steps > li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; }
+  .step-h { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+  .step-h::before {
+    content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--gold-soft); color: var(--gold); font-size: 15px; font-weight: 700;
+  }
+  .how { color: var(--muted); margin: 0; font-size: 15px; }
+  .say {
+    font-family: var(--serif); font-size: 23px; line-height: 1.6; margin: 10px 0 0;
+    padding: 12px 14px; background: var(--bg); border-radius: 10px;
+  }
+  .say.soft { font-size: 20px; }
+  .say cite { display: block; font-style: normal; font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .how + .say, .say + .how { margin-top: 10px; }
+  [data-nusach="sefard"] .ashk, [data-nusach="ashkenaz"] .sef { display: none; }
+
+  details.setup { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px 16px; }
+  details.setup summary { cursor: pointer; padding: 12px 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+  details.setup summary::-webkit-details-marker { display: none; }
+  details.setup summary::after { content: '+'; color: var(--gold); font-size: 22px; line-height: 1; }
+  details.setup[open] summary::after { content: '−'; }
+  details.setup ol { margin: 0 0 12px; padding-inline-start: 22px; display: grid; gap: 6px; }
+  .link-row { display: flex; gap: 8px; align-items: center; margin: 0 0 14px; }
+  .link-row code {
+    flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; direction: ltr; text-align: left;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px;
+  }
+  .copy { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 8px 12px; font-size: 14px; flex: none; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { .say-btn .chev { transition: none; } }
+</style>
+</head>
+<body>
+
+<main>
+  <header>
+    <div class="mark" aria-hidden="true">ש</div>
+    <div>
+      <h1>תזכורת תפילין</h1>
+      <p class="date" id="date"></p>
+    </div>
+  </header>
+
+  <section class="verse" aria-labelledby="verseLabel">
+    <p class="eyebrow" id="verseLabel">הפסוק של היום</p>
+    <p class="verse-text" id="verseText">וקשרתם לאות על ידך והיו לטטפת בין עיניך</p>
+    <p class="verse-src" id="verseSrc">דברים ו, ח</p>
+  </section>
+
+  <button class="say-btn" id="sayBtn" type="button" aria-expanded="false" aria-controls="guide">
+    <span>📖 מה אומרים בהנחת תפילין?</span><span class="chev" aria-hidden="true">▼</span>
+  </button>
+
+  <section id="guide" hidden data-nusach="ashkenaz" aria-label="מה אומרים בהנחת תפילין">
+    <div class="nusach" role="group" aria-label="נוסח">
+      <button type="button" id="nAshk" data-n="ashkenaz" aria-pressed="true">אשכנז</button>
+      <button type="button" id="nSef" data-n="sefard" aria-pressed="false">ספרד / עדות המזרח</button>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <p class="step-h">תפילין של יד</p>
+        <p class="how">מניחים את הבית על הזרוע השמאלית, מול הלב (שמאלי מניח על יד ימין). לפני שמהדקים מברכים:</p>
+        <p class="say">ברוך אתה ה' אלהינו מלך העולם, אשר קדשנו במצותיו וצונו להניח תפילין.</p>
+        <p class="how">אחרי הברכה מהדקים וכורכים שבע כריכות על הזרוע.</p>
+      </li>
+      <li>
+        <p class="step-h">תפילין של ראש</p>
+        <p class="how">מניחים את הבית מעל המצח, במקום שבו מתחיל השיער, באמצע הראש.</p>
+        <div class="ashk">
+          <p class="how" style="margin-top:10px">לפני ההידוק מברכים:</p>
+          <p class="say">ברוך אתה ה' אלהינו מלך העולם, אשר קדשנו במצותיו וצונו על מצות תפילין.</p>
+          <p class="how">אחרי ההידוק אומרים:</p>
+          <p class="say soft">ברוך שם כבוד מלכותו לעולם ועד.</p>
+        </div>
+        <p class="how sef" style="margin-top:10px">בנוסח ספרד ועדות המזרח לא מברכים ברכה נוספת על תפילין של ראש: הברכה על של יד מכסה את שתיהן.</p>
+      </li>
+      <li>
+        <p class="step-h">כריכה על האצבע</p>
+        <p class="how">כורכים את הרצועה שלוש פעמים על האצבע האמצעית, ואומרים:</p>
+        <p class="say">וארשתיך לי לעולם, וארשתיך לי בצדק ובמשפט ובחסד וברחמים. וארשתיך לי באמונה, וידעת את ה'.<cite>הושע ב, כא–כב</cite></p>
+      </li>
+      <li>
+        <p class="step-h">קריאת שמע</p>
+        <p class="how">מכסים את העיניים ביד ימין ואומרים:</p>
+        <p class="say">שמע ישראל, ה' אלהינו, ה' אחד.</p>
+        <p class="how">בלחש:</p>
+        <p class="say soft">ברוך שם כבוד מלכותו לעולם ועד.</p>
+        <p class="say">ואהבת את ה' אלהיך בכל לבבך ובכל נפשך ובכל מאדך. והיו הדברים האלה אשר אנכי מצוך היום על לבבך. ושננתם לבניך ודברת בם, בשבתך בביתך ובלכתך בדרך, ובשכבך ובקומך. וקשרתם לאות על ידך, והיו לטטפת בין עיניך. וכתבתם על מזזות ביתך ובשעריך.<cite>דברים ו, ד–ט</cite></p>
+      </li>
+      <li>
+        <p class="step-h">בסיום</p>
+        <p class="how">אם יש זמן, טוב להתפלל שחרית עם התפילין. חולצים קודם את של ראש ואחר כך את של יד.</p>
+      </li>
+    </ol>
+  </section>
+
+  <details class="setup" id="setup">
+    <summary>⏰ תזכורת בטלפון כל בוקר ב־7:00</summary>
+    <p class="how" style="margin:0 0 10px">באייפון, באפליקציית <b>תזכורות</b> (Reminders):</p>
+    <ol>
+      <li>יוצרים תזכורת חדשה בשם „להניח תפילין”.</li>
+      <li>לוחצים על ⓘ, מפעילים <b>תאריך</b> ו<b>שעה</b> ובוחרים 7:00.</li>
+      <li><b>חזרה</b> ← מותאם אישית ← שבועי ← מסמנים ראשון עד שישי (בלי שבת).</li>
+      <li>בשדה <b>URL</b> מדביקים את הקישור שלמטה, כדי שלחיצה על התזכורת תפתח את הדף הזה ישר על „מה אומרים”.</li>
+    </ol>
+    <div class="link-row">
+      <code id="pageLink">הקישור לדף הזה</code>
+      <button class="copy" id="copyBtn" type="button">העתקה</button>
+    </div>
+  </details>
+
+  <footer>שיהיה יום מבורך</footer>
+</main>
+
+<script>
+  const VERSES = [
+    ['וקשרתם לאות על ידך והיו לטטפת בין עיניך', 'דברים ו, ח'],
+    ['והיה לך לאות על ידך ולזכרון בין עיניך', 'שמות יג, ט'],
+    ["וראו כל עמי הארץ כי שם ה' נקרא עליך", 'דברים כח, י'],
+    ["שמע ישראל ה' אלהינו ה' אחד", 'דברים ו, ד'],
+    ["ואהבת את ה' אלהיך בכל לבבך ובכל נפשך ובכל מאדך", 'דברים ו, ה'],
+    ['להגיד בבקר חסדך ואמונתך בלילות', 'תהלים צב, ג'],
+    ['חדשים לבקרים רבה אמונתך', 'איכה ג, כג'],
+    ["זה היום עשה ה' נגילה ונשמחה בו", 'תהלים קיח, כד'],
+    ["שויתי ה' לנגדי תמיד", 'תהלים טז, ח'],
+    ["ה' רעי לא אחסר", 'תהלים כג, א'],
+    ['אשא עיני אל ההרים מאין יבא עזרי', 'תהלים קכא, א'],
+    ["עזרי מעם ה' עשה שמים וארץ", 'תהלים קכא, ב'],
+    ["טוב להדות לה' ולזמר לשמך עליון", 'תהלים צב, ב'],
+    ["עבדו את ה' בשמחה באו לפניו ברננה", 'תהלים ק, ב'],
+    ["קוה אל ה' חזק ויאמץ לבך וקוה אל ה'", 'תהלים כז, יד'],
+    ["קרוב ה' לכל קראיו לכל אשר יקראהו באמת", 'תהלים קמה, יח'],
+    ['פותח את ידך ומשביע לכל חי רצון', 'תהלים קמה, טז'],
+    ["ה' עז לעמו יתן ה' יברך את עמו בשלום", 'תהלים כט, יא'],
+    ["בטח אל ה' בכל לבך ואל בינתך אל תשען", 'משלי ג, ה'],
+    ['בכל דרכיך דעהו והוא יישר ארחתיך', 'משלי ג, ו'],
+    ["יברכך ה' וישמרך", 'במדבר ו, כד'],
+    ['מה טבו אהליך יעקב משכנתיך ישראל', 'במדבר כד, ה'],
+    ['הלוא צויתיך חזק ואמץ אל תערץ ואל תחת', 'יהושע א, ט'],
+    ['וארשתיך לי לעולם', 'הושע ב, כא'],
+  ];
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  };
+
+  // Verse of the day: the same one all day, changes at local midnight.
+  const now = new Date();
+  const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  const [text, src] = VERSES[day % VERSES.length];
+  $('verseText').textContent = text;
+  $('verseSrc').textContent = src;
+  try {
+    $('date').textContent = new Intl.DateTimeFormat('he-IL', { weekday: 'long', day: 'numeric', month: 'long' }).format(now) +
+      ' · ' + new Intl.DateTimeFormat('he-IL-u-ca-hebrew', { day: 'numeric', month: 'long' }).format(now);
+  } catch { $('date').textContent = ''; }
+
+  // "What to say" button
+  const guide = $('guide'), btn = $('sayBtn');
+  function showGuide(open, scroll) {
+    guide.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open && scroll) guide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  btn.addEventListener('click', () => showGuide(guide.hidden, true));
+
+  function setNusach(n) {
+    guide.dataset.nusach = n;
+    $('nAshk').setAttribute('aria-pressed', String(n === 'ashkenaz'));
+    $('nSef').setAttribute('aria-pressed', String(n === 'sefard'));
+    store.set('nusach', n);
+  }
+  setNusach(store.get('nusach', 'ashkenaz'));
+  $('nAshk').addEventListener('click', () => setNusach('ashkenaz'));
+  $('nSef').addEventListener('click', () => setNusach('sefard'));
+
+  // Opened from the morning reminder (link ends with #read): show the guide right away.
+  const openFromHash = () => { if (location.hash === '#read') showGuide(true, false); };
+  openFromHash();
+  addEventListener('hashchange', openFromHash);
+
+  // Link for the phone reminder
+  const PAGE_URL = location.origin + location.pathname + '#read';
+  $('pageLink').textContent = PAGE_URL;
+  $('copyBtn').addEventListener('click', () => {
+    const done = () => { $('copyBtn').textContent = 'הועתק ✓'; setTimeout(() => { $('copyBtn').textContent = 'העתקה'; }, 2000); };
+    try {
+      navigator.clipboard.writeText(PAGE_URL).then(done, () => selectLink());
+    } catch { selectLink(); }
+  });
+  function selectLink() {
+    const r = document.createRange(); r.selectNodeContents($('pageLink'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    $('copyBtn').textContent = 'סמנו והעתיקו';
+  }
+</script>
+
+</body>
+</html>
